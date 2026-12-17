@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>মাদ্রাসা পোর্টাল</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/erp.css">
+</head>
+<body>
+
+<!-- DEMO-BAR-START -->
+<div class="demo-bar" role="group" aria-label="ডেমো ভিউ">
+  <span>পেজ:</span>
+  <button class="vb" data-v="home" type="button" aria-pressed="true">হোম</button>
+  <button class="vb" data-v="intro" type="button" aria-pressed="false">পরিচিতি</button>
+  <button class="vb" data-v="teachers" type="button" aria-pressed="false">শিক্ষক</button>
+  <button class="vb" data-v="students" type="button" aria-pressed="false">শিক্ষার্থীর সংখ্যা</button>
+  <button class="vb" data-v="slist" type="button" aria-pressed="false">শিক্ষার্থীর তালিকা</button>
+  <button class="vb" data-v="payment" type="button" aria-pressed="false">ফি প্রদান</button>
+  <button class="vb" data-v="results" type="button" aria-pressed="false">ফলাফল</button>
+  <button class="vb" data-v="internal" type="button" aria-pressed="false">অভ্যন্তরীণ ফলাফল</button>
+  <button class="vb" data-v="gallery" type="button" aria-pressed="false">গ্যালারী</button>
+  <button class="vb" data-v="contact" type="button" aria-pressed="false">যোগাযোগ</button>
+  <button class="vb" data-v="board" type="button" aria-pressed="false">পরিচালক বৃন্দ</button>
+  <button class="vb" data-v="admission" type="button" aria-pressed="false">ভর্তি ফরম</button>
+  <button class="vb" data-v="integrity" type="button" aria-pressed="false">শুদ্ধাচার</button>
+  <button class="vb" data-v="login" type="button" aria-pressed="false">লগইন</button>
+  <button class="vb" data-v="dash" type="button" aria-pressed="false">অভিভাবক পোর্টাল</button>
+  <button class="vb" data-v="teacher" type="button" aria-pressed="false">শিক্ষক প্যানেল</button>
+  <button class="vb" data-v="admin" type="button" aria-pressed="false">অ্যাডমিন প্যানেল</button>
+  <button class="ed" id="edtog" type="button" aria-pressed="false">✎ এডিট মোড</button>
+</div>
+<!-- DEMO-BAR-END -->
+
+<div data-view="login">
+  <div class="login-wrap">
+    <div class="org" data-fill="name"></div>
+    <form class="lg" id="loginform" autocomplete="off">
+<h2>লগইন করুন</h2>
+<div class="radios" role="radiogroup" aria-label="ভূমিকা">
+  <label><input type="radio" name="role" value="t" checked> শিক্ষক</label>
+  <label><input type="radio" name="role" value="s"> শিক্ষার্থী/অভিভাবক</label>
+</div>
+<label class="f" for="uid" id="uidlabel">শিক্ষক আইডি</label>
+<input type="text" id="uid">
+<label class="f" for="pw">পাসওয়ার্ড</label>
+<input type="password" id="pw">
+<div><button class="go" type="submit">লগইন</button></div>
+<a class="adm" href="#" id="admlink">অ্যাডমিন লগইন</a>
+<p class="msgerr" id="lg-err" role="alert"></p>
+<p class="msg" id="lg-hint">ডেমো: আইডি ফাঁকা রাখলে নমুনা আইডি ধরা হবে। পাসওয়ার্ড যাচাই হয় না।</p>
+    </form>
+    <div class="lg-foot">কারিগরি সহায়তায়<br>আপনার প্রতিষ্ঠানের নাম<br><small>Cell: 01XXXXXXXXX Email: info@example.com</small></div>
+  </div>
+</div>
+
+<div data-view="erp"><div id="erproot"></div></div>
+
+<div class="page" id="sitepage">
+  <div class="editbar">এডিট মোড চালু: যেকোনো লেখায় ক্লিক করে বদলান। লাল × চিহ্নে মুছুন, "যোগ করুন" বাটনে নতুন আইটেম বাড়ান। ওয়ার্ডপ্রেসে এটা Elementor দিয়ে হবে।</div>
+  <div class="banner" role="img" aria-label="ব্যানার">
+    <div class="bld"></div><div class="trees"></div>
+    <div class="logo">লোগো</div>
+    <div class="bname"><span data-fill="name"></span><small data-fill="sub"></small></div>
+    <span class="hint">ব্যানার ছবি বদলানো যাবে</span>
+  </div>
+  <nav class="main" aria-label="প্রধান মেনু"><ul>
+    <li><a href="#" data-go="home">প্রথম পাতা</a></li>
+    <li><button type="button">পরিচিতি</button><div class="sub"><a href="#" data-go="intro">এক নজরে পরিচিতি</a><a href="#">সংক্ষিপ্ত ইতিহাস</a></div></li>
+    <li><button type="button">জনবল</button><div class="sub"><a href="#" data-go="teachers">শিক্ষক-শিক্ষিকা</a></div></li>
+    <li><button type="button">শিক্ষার্থী</button><div class="sub"><a href="#" data-go="students">অধ্যয়নরত শিক্ষার্থীর সংখ্যা</a><a href="#" data-go="slist">অধ্যয়নরত শিক্ষার্থীর তালিকা</a><a href="#" data-go="payment">বেতন ও অন্যান্য ফি প্রদানের তথ্য</a></div></li>
+    <li><button type="button">পরীক্ষার ফলাফল</button><div class="sub"><a href="#" data-go="results">পাবলিক পরীক্ষা</a><a href="#" data-go="internal">প্রতিষ্ঠানের অভ্যন্তরীণ পরীক্ষা</a></div></li>
+    <li><a href="#" data-go="gallery">ছবির গ্যালারী</a></li>
+    <li><a href="#" data-go="contact">যোগাযোগ</a></li>
+    <li><a href="#" data-go="board">পরিচালক বৃন্দ</a></li>
+    <li><a href="#" data-go="integrity">শুদ্ধাচার কৌশল</a></li>
+  </ul></nav>
+
+  <div class="cols" id="cols">
+    <main>
+      <div data-view="home" class="on">
+        <div class="panel"><div class="ico jub"><i>ছবি</i></div><div><h2>বিশেষ ঘোষণা</h2><a class="blue" href="#">ছবির গ্যালারী দেখুন</a></div><button class="all" type="button">সকল</button></div>
+
+        <div class="panel"><div class="ico note"><i></i></div><div><h2>নোটিশ বোর্ড</h2><ul id="noticeList">
+          <li><a href="#">বার্ষিক পরীক্ষার খাতা দেখা সংক্রান্ত (নমুনা)</a></li>
+          <li><a href="#">নতুন শিক্ষাবর্ষে ভর্তির নির্দেশিকা (নমুনা)</a></li>
+          <li><a href="#">শিশু শ্রেণিতে ভর্তি বিজ্ঞপ্তি (নমুনা)</a></li>
+          <li><a href="#">প্রতিষ্ঠান বন্ধের নোটিশ (নমুনা)</a></li>
+        </ul></div><button class="all" type="button">সকল</button></div>
+
+        <div class="newsrow"><b>খবর :</b><div><a href="#">মাসের বেতন প্রদান সংক্রান্ত নোটিশ (নমুনা)</a><a href="#">বার্ষিক ক্রীড়া উৎসবের নোটিশ (নমুনা)</a><a href="#">ভর্তির ফলাফল প্রকাশ (নমুনা)</a></div><button class="all" type="button">সকল</button></div>
+
+        <div class="panel"><div class="ico dl"><i>⬇</i></div><div><h2>ডাউনলোডস</h2><ul>
+          <li><a href="#">ভর্তির ফলাফল তালিকা (নমুনা)</a></li>
+          <li><a href="#">অপেক্ষমাণ তালিকা (নমুনা)</a></li>
+          <li><a href="#">ক্লাস রুটিন (নমুনা)</a></li>
+          <li><a href="#">ভর্তি ফরম (নমুনা)</a></li>
+        </ul></div><button class="all" type="button">সকল</button></div>
+      </div>
+
+      <div data-view="intro">
+  <div class="titlebar">এক নজরে মাদ্রাসার পরিচিতি</div>
+  <div class="scroll"><table class="it">
+    <tr><th>মাদ্রাসার EIIN :</th><td colspan="3" data-fill="eiin"></td></tr>
+    <tr><th>মাদ্রাসার নাম :</th><td colspan="3" data-fill="name"></td></tr>
+    <tr><th>MADRASA NAME :</th><td colspan="3" data-fill="name_en"></td></tr>
+    <tr><th>গ্রাম/বাড়ী ও সড়কের বিবরণ :</th><td colspan="3" data-fill="road"></td></tr>
+    <tr><th>ওয়ার্ড নম্বর :</th><td data-fill="ward"></td><th>ইউনিয়ন/পৌরসভা/সিটি কর্পোরেশন :</th><td class="mid" data-fill="union"></td></tr>
+    <tr><th>পোস্ট অফিস :</th><td data-fill="po"></td><th>পোস্ট কোড :</th><td class="mid" data-fill="pc"></td></tr>
+    <tr><th>পুলিশ স্টেশন :</th><td data-fill="ps"></td><th>উপজেলা :</th><td class="mid" data-fill="upazila"></td></tr>
+    <tr><th>জেলা :</th><td data-fill="district"></td><th>বিভাগ :</th><td class="mid" data-fill="division"></td></tr>
+    <tr><th>টেলিফোন :</th><td data-fill="phone"></td><th>E-Mail :</th><td class="mid" data-fill="email"></td></tr>
+    <tr><th>Website :</th><td class="rd" data-fill="web"></td><th>শিক্ষার্থীর সংখ্যা :</th><td class="mid rd" data-fill="students"></td></tr>
+    <tr><th>মাদ্রাসার শিফট :</th><td>দুই শিফট</td><th>মাদ্রাসার ধরণ :</th><td class="mid">সহশিক্ষা</td></tr>
+    <tr><th>শিক্ষা বোর্ড :</th><td>বাংলাদেশ মাদ্রাসা শিক্ষা বোর্ড</td><th>স্তর :</th><td class="mid">ইবতেদায়ি, দাখিল</td></tr>
+    <tr><th>শ্রেণি কার্যক্রম :</th><td colspan="3">প্রভাতি শিফট : শিশু - পঞ্চম<br>দিবা শিফট : ষষ্ঠ - দশম<br>শিফট বিহীন : -</td></tr>
+    <tr><th>মোট জমির পরিমান (একর) :</th><td>০০.০০</td><th>ভবন সংখ্যা :</th><td class="mid">০</td></tr>
+    <tr><th>মোট শ্রেণিকক্ষ সংখ্যা :</th><td>০</td><th>মাল্টিমিডিয়া শ্রেণিকক্ষ সংখ্যা :</th><td class="mid">০</td></tr>
+    <tr><th>আইসিটি ল্যাব সংখ্যা :</th><td>০</td><th>বিজ্ঞানাগার এর জন্য কক্ষ সংখ্যা :</th><td class="mid">০</td></tr>
+    <tr><th>পাঠাগার এর জন্য কক্ষ সংখ্যা :</th><td>০</td><th>মসজিদ আছে কি না :</th><td class="mid">আছে</td></tr>
+    <tr><th>হোস্টেল/আবাসিক ব্যবস্থা আছে কি না :</th><td>নেই</td><th>সীমানা প্রাচীর আছে কি না :</th><td class="mid">আছে</td></tr>
+  </table></div>
+      </div>
+
+      <div data-view="teachers">
+  <div class="titlebar">কর্মরত শিক্ষক-শিক্ষিকা</div>
+  <div class="box"><table class="t tl" id="tt"></table></div>
+      </div>
+
+      <div data-view="students">
+  <div class="titlebar">অধ্যয়নরত শিক্ষার্থীর সংখ্যা</div>
+  <div class="box"><table class="t st" id="stt"></table>
+    <table class="sum" id="sum"></table>
+    <p class="note">শ্রেণি, শিফট ও সেকশন যোগ করলে মোট সংখ্যা, ছেলে-মেয়ে ও বিভাগের যোগফল নিজে থেকে হিসাব হয়।</p></div>
+      </div>
+
+      <div data-view="slist">
+  <div class="titlebar">অধ্যয়নরত শিক্ষার্থীর তালিকা</div>
+  <table class="sl">
+    <tr><th>Academic Year :</th><td><input type="text" id="sl-year" value="2026" readonly></td></tr>
+    <tr><th>Class :</th><td><select id="sl-class"><option value="">Select Class</option></select></td></tr>
+    <tr><th>Shift :</th><td><select id="sl-shift"><option value="">Select Shift</option></select></td></tr>
+    <tr><th>Section :</th><td><select id="sl-sec"><option value="">Select Section</option></select></td></tr>
+    <tr><th>Total Students :</th><td id="sl-total"></td></tr>
+  </table>
+  <div class="box" id="sl-box" style="display:none"><table class="t" id="sl-table"></table></div>
+      </div>
+
+      <div data-view="payment">
+  <div class="pay">
+    <fieldset class="fs sp">
+      <legend>Search Payment</legend>
+      <label for="sid">Student ID</label>
+      <input type="text" id="sid" autocomplete="off">
+      <button type="button" id="sbtn">Search</button>
+      <p class="tip" id="sid-tip"></p>
+    </fieldset>
+    <fieldset class="fs si">
+      <legend>Student Info</legend>
+      <div class="sph"></div>
+      <dl>
+        <div>Name &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: <span id="i-name"></span></div>
+        <div>Session &nbsp;: <span id="i-ses"></span></div>
+        <div>Class &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: <span id="i-cls"></span> &nbsp; Shift : <span id="i-sh"></span></div>
+        <div>Section &nbsp;: <span id="i-sec"></span> &nbsp; Roll No : <span id="i-roll"></span></div>
+      </dl>
+    </fieldset>
+  </div>
+  <table class="t paytable" id="paytable">
+    <tr><th>মাস</th><th>ফি</th><th>পরিমাণ</th><th>অবস্থা</th></tr>
+  </table>
+      </div>
+
+      <div data-view="internal">
+<div class="titlebar">প্রতিষ্ঠানের অভ্যন্তরীণ পরীক্ষার ফলাফল</div>
+<table class="sl">
+  <tr><th>Examination :</th><td><select id="in-exam"><option value="">Select Exam</option></select></td></tr>
+  <tr><th>Class :</th><td><select id="in-class"><option value="">Select Class</option></select></td></tr>
+  <tr><th>Section :</th><td><select id="in-sec"><option value="">Select Section</option></select></td></tr>
+  <tr><th>Pass / Total :</th><td id="in-sum"></td></tr>
+</table>
+<div class="box" id="in-box" style="display:none"><div class="scroll"><table class="t" id="in-table"></table></div></div>
+<p class="note" id="in-note"></p>
+      </div>
+
+      <div data-view="results">
+  <h2 class="gtitle">পাবলিক পরীক্ষার ফলাফল</h2>
+  <div class="scroll"><table class="t rt" id="rt"></table></div>
+  <p class="note">নমুনা তথ্য। প্রতি সারিতে শুধু ছেলে-মেয়ের সংখ্যা লিখলে মোট ও পাসের হার নিজে থেকে হিসাব হবে।</p>
+      </div>
+
+      <div data-view="gallery">
+  <h2 class="gtitle">ছবির গ্যালারী</h2>
+  <div class="ggrid" id="ggrid" data-sample="30"></div>
+      </div>
+
+      <div data-view="contact">
+  <div class="titlebar">যোগাযোগ</div>
+  <table class="ct">
+    <tr><th>প্রতিষ্ঠানের নাম :</th><td data-fill="name"></td></tr>
+    <tr><th>গ্রাম/বাড়ী ও সড়কের বিবরণ :</th><td data-fill="road"></td></tr>
+    <tr><th>ওয়ার্ড নম্বর :</th><td data-fill="ward"></td></tr>
+    <tr><th>ইউনিয়ন/পৌরসভা/সিটি কর্পোরেশন :</th><td data-fill="union"></td></tr>
+    <tr><th>পোস্ট অফিস :</th><td data-fill="po"></td></tr>
+    <tr><th>পোস্ট কোড :</th><td data-fill="pc"></td></tr>
+    <tr><th>পুলিশ স্টেশন :</th><td data-fill="ps"></td></tr>
+    <tr><th>উপজেলা :</th><td data-fill="upazila"></td></tr>
+    <tr><th>জেলা :</th><td data-fill="district"></td></tr>
+    <tr><th>বিভাগ :</th><td data-fill="division"></td></tr>
+    <tr><th>টেলিফোন :</th><td data-fill="phone"></td></tr>
+    <tr><th>E-Mail :</th><td data-fill="email"></td></tr>
+    <tr><th>Website :</th><td data-fill="web"></td></tr>
+  </table>
+      </div>
+
+      <div data-view="board">
+  <div class="titlebar">পরিচালক বৃন্দ</div>
+  <div class="bgrid">
+    <div class="bcard"><div class="bph">ছবি</div><b>সভাপতির নাম</b><span class="d">সভাপতি</span></div>
+    <div class="bcard"><div class="bph">ছবি</div><b>সাধারণ সম্পাদকের নাম</b><span class="d">সাধারণ সম্পাদক</span></div>
+    <div class="bcard"><div class="bph">ছবি</div><b>সুপারের নাম</b><span class="d">সুপার ও সদস্য সচিব</span></div>
+    <div class="bcard"><div class="bph">ছবি</div><b>পরিচালকের নাম</b><span class="d">পরিচালক</span></div>
+    <div class="bcard"><div class="bph">ছবি</div><b>পরিচালকের নাম</b><span class="d">পরিচালক</span></div>
+    <div class="bcard"><div class="bph">ছবি</div><b>পরিচালকের নাম</b><span class="d">পরিচালক</span></div>
+  </div>
+      </div>
+
+      <div data-view="admission">
+  <div class="titlebar">অনলাইন ভর্তি আবেদন</div>
+  <div class="box">
+    <form id="admform" class="afrm">
+      <input type="text" id="ad-hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label for="ad-name">শিক্ষার্থীর নাম (বাংলা)</label><input type="text" id="ad-name" required>
+      <label for="ad-en">Name (English)</label><input type="text" id="ad-en">
+      <label for="ad-f">পিতার নাম</label><input type="text" id="ad-f" required>
+      <label for="ad-m">মাতার নাম</label><input type="text" id="ad-m">
+      <label for="ad-dob">জন্ম তারিখ</label><input type="date" id="ad-dob" required>
+      <label for="ad-sex">লিঙ্গ</label><select id="ad-sex"><option>ছেলে</option><option>মেয়ে</option></select>
+      <label for="ad-cls">ভর্তির শ্রেণি</label><select id="ad-cls" required><option value="">শ্রেণি বাছাই করুন</option></select>
+      <label for="ad-addr">ঠিকানা</label><input type="text" id="ad-addr">
+      <label for="ad-mob">অভিভাবকের মোবাইল</label><input type="text" id="ad-mob" inputmode="tel" required>
+      <label for="ad-photo">ছবি</label><input type="file" id="ad-photo" accept="image/*">
+      <div class="sp2"><button class="abtn" type="submit">আবেদন জমা দিন</button><div class="ok-msg" id="ad-msg"></div>
+        <p class="note">জন্ম তারিখ দিলে বয়স অনুযায়ী শ্রেণি নিজে থেকে বাছাই হয়, চাইলে বদলানো যাবে। জমা দেওয়া আবেদন অ্যাডমিন প্যানেলে চলে যায়।</p></div>
+    </form>
+  </div>
+      </div>
+
+      <div data-view="integrity">
+  <div class="titlebar">শুদ্ধাচার কৌশল</div>
+  <div class="box">
+    <div class="sub2" style="margin-top:0">১. নৈতিকতা কমিটি</div>
+    <div class="scroll"><table class="t" style="width:100%">
+      <tr><th>ক্রম</th><th>নাম</th><th>পদবী</th><th>কমিটিতে দায়িত্ব</th></tr>
+      <tr><td class="n">১</td><td>সদস্যের নাম</td><td>সুপার</td><td>আহ্বায়ক</td></tr>
+      <tr><td class="n">২</td><td>সদস্যের নাম</td><td>সহকারী সুপার</td><td>সদস্য</td></tr>
+      <tr><td class="n">৩</td><td>সদস্যের নাম</td><td>শিক্ষক প্রতিনিধি</td><td>সদস্য</td></tr>
+      <tr><td class="n">৪</td><td>সদস্যের নাম</td><td>অভিভাবক প্রতিনিধি</td><td>সদস্য</td></tr>
+      <tr><td class="n">৫</td><td>সদস্যের নাম</td><td>শিক্ষক</td><td>সদস্য সচিব</td></tr>
+    </table></div>
+    <div class="sub2">২. শুদ্ধাচার ফোকাল পয়েন্ট</div>
+    <table class="ct"><tr><th>নাম :</th><td>ফোকাল পয়েন্টের নাম</td></tr><tr><th>পদবী :</th><td>পদবী</td></tr><tr><th>মোবাইল :</th><td>০১XXXXXXXXX</td></tr><tr><th>E-Mail :</th><td>focal@example.edu.bd</td></tr></table>
+    <div class="sub2">৩. বার্ষিক শুদ্ধাচার কর্মপরিকল্পনা ও মূল্যায়ন প্রতিবেদন</div>
+    <ul class="list"><li><a href="#">শুদ্ধাচার কর্মপরিকল্পনা ২০২৬ (PDF)</a></li><li><a href="#">ত্রৈমাসিক মূল্যায়ন প্রতিবেদন, জুলাই-সেপ্টেম্বর ২০২৬ (PDF)</a></li><li><a href="#">শুদ্ধাচার কর্মপরিকল্পনা ২০২৫ (PDF)</a></li></ul>
+    <div class="sub2">৪. অভিযোগ প্রতিকার ব্যবস্থা</div>
+    <p style="margin:6px 0">অভিযোগ থাকলে সরাসরি সুপারকে জানানো যাবে। অভিযোগ গ্রহণকারী কর্মকর্তার নাম, মোবাইল ও ইমেইল এখানে লিখুন।</p>
+    <div class="sub2">৫. সেবা প্রদান প্রতিশ্রুতি</div>
+    <div class="scroll"><table class="t" style="width:100%">
+      <tr><th>সেবা</th><th>সময়</th><th>দায়িত্বপ্রাপ্ত</th></tr>
+      <tr><td>ভর্তি আবেদন নিষ্পত্তি</td><td>৭ কর্মদিবস</td><td>অফিস সহকারী</td></tr>
+      <tr><td>প্রত্যয়নপত্র প্রদান</td><td>৩ কর্মদিবস</td><td>অফিস সহকারী</td></tr>
+      <tr><td>অভিযোগ নিষ্পত্তি</td><td>১৫ কর্মদিবস</td><td>ফোকাল পয়েন্ট</td></tr>
+    </table></div>
+  </div>
+      </div>
+
+      <div data-view="dash">
+<div class="bar"><b id="pwho"></b><button class="abtn d" type="button" id="plogout">লগআউট</button></div>
+<p class="msgerr" id="p-err" role="alert"></p>
+<div class="tabs" role="group" aria-label="পোর্টাল মেনু">
+  <button type="button" class="tb" data-t="p1" aria-pressed="true">ড্যাশবোর্ড</button>
+  <button type="button" class="tb" data-t="p2" aria-pressed="false">হাজিরা</button>
+  <button type="button" class="tb" data-t="p3" aria-pressed="false">ফলাফল</button>
+  <button type="button" class="tb" data-t="p4" aria-pressed="false">ফি</button>
+  <button type="button" class="tb" data-t="p5" aria-pressed="false">রুটিন</button>
+  <button type="button" class="tb" data-t="p6" aria-pressed="false">নোটিশ</button>
+</div>
+<div data-tab="p1" class="on"><div class="kp" id="pkp"></div><div class="scroll"><table class="t" id="pinfo" style="width:100%"></table></div></div>
+<div data-tab="p2"><div class="scroll"><table class="t" id="patt" style="width:100%"></table></div><p class="note">হাজিরা ফিঙ্গারপ্রিন্ট বা ফেস ডিভাইস থেকে নিজে থেকে আসে। শিক্ষক হাতে বদলালে সেটাও এখানে দেখা যায়।</p></div>
+<div data-tab="p3" id="pres"></div>
+<div data-tab="p4"><div class="scroll"><table class="t" id="pdue" style="width:100%"></table></div><div class="sub2">পরিশোধের ইতিহাস</div><div class="scroll"><table class="t" id="phis" style="width:100%"></table></div></div>
+<div data-tab="p5"><div class="scroll"><table class="t" id="prtn" style="width:100%"></table></div></div>
+<div data-tab="p6"><div class="scroll"><table class="t" id="pntc" style="width:100%"></table></div></div>
+      </div>
+    </main>
+    <aside class="side">
+      <h3>প্রতিষ্ঠান প্রধান (সুপার)</h3>
+      <div class="head"><div class="ph">ছবি</div>সুপারের নাম</div>
+      <h3>অভ্যন্তরীণ ই-সেবা</h3>
+      <ul>
+        <li><a class="r" href="#" id="erplink">ইআরপি লগইন</a></li>
+        <li><a class="r" href="#" data-go="admission">ভর্তি আবেদন</a></li>
+        <li><a href="#" data-go="payment">ফি প্রদানের তথ্য</a></li>
+        <li><a href="#" data-go="results">ফলাফল</a></li>
+        <li><a href="http://automation.sib.gov.bd/" target="_blank" rel="noopener">পাঠশালা</a></li>
+        <li><a href="http://eschool.sib.gov.bd" target="_blank" rel="noopener">ই-স্কুল</a></li>
+      </ul>
+      <h3>গুরুত্বপূর্ণ লিংক</h3>
+      <ul>
+        <li><a href="http://www.moedu.gov.bd/" target="_blank" rel="noopener">শিক্ষা মন্ত্রণালয়</a></li>
+        <li><a href="http://www.dshe.gov.bd/" target="_blank" rel="noopener">মাধ্যমিক ও উচ্চ শিক্ষা অধিদপ্তর</a></li>
+        <li><a href="http://www.banbeis.gov.bd/" target="_blank" rel="noopener">ব্যানবেইজ</a></li>
+        <li><a href="http://www.naem.gov.bd/" target="_blank" rel="noopener">নায়েম</a></li>
+        <li><a href="http://www.nctb.gov.bd/" target="_blank" rel="noopener">এনসিটিবি</a></li>
+        <li><a href="http://www.teachers.gov.bd/" target="_blank" rel="noopener">শিক্ষক বাতায়ন</a></li>
+        <li><a href="http://www.konnect.edu.bd/" target="_blank" rel="noopener">কিশোর বাতায়ন</a></li>
+        <li><a href="http://www.bmeb.gov.bd/" target="_blank" rel="noopener">মাদ্রাসা শিক্ষা বোর্ড</a></li>
+        <li><a href="http://www.dme.gov.bd/" target="_blank" rel="noopener">মাদ্রাসা শিক্ষা অধিদপ্তর</a></li>
+      </ul>
+      <h3>ওয়েব মাস্টার</h3>
+      <ul><li><a href="#" id="admlink2">ওয়েব মাস্টার লগইন</a></li></ul>
+    </aside>
+  </div>
+
+  <div class="foot">
+    <div>কারিগরি সহায়তায়:<br>আপনার প্রতিষ্ঠানের নাম<br><small>Email: info@example.com</small></div>
+    <div>পরিকল্পনা ও বাস্তবায়নে:<br>প্রতিষ্ঠান কর্তৃপক্ষ</div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/erp.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
